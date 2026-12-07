@@ -1,0 +1,48 @@
+### Medicos de carga inicial
+GET http://localhost:8080/api/medicos
+
+### Registrar solicitud (prioridad ALTA por "dolor toracico")
+# @name registro
+POST http://localhost:8080/api/solicitudes
+Content-Type: application/json
+
+{"nombrePaciente":"Maria Perez","documentoPaciente":"12345678","especialidad":"Cardiología",
+ "descripcion":"Paciente con dolor toracico al subir escaleras"}
+
+### Iniciar revision
+POST http://localhost:8080/api/solicitudes/{{registro.response.body.id}}/revision
+Content-Type: application/json
+
+{"observacion":"Datos completos"}
+
+### Asignar medico disponible
+POST http://localhost:8080/api/solicitudes/{{registro.response.body.id}}/asignacion
+
+### Cerrar
+POST http://localhost:8080/api/solicitudes/{{registro.response.body.id}}/cierre
+Content-Type: application/json
+
+{"observacion":"Consulta realizada"}
+
+### Historial
+GET http://localhost:8080/api/solicitudes/{{registro.response.body.id}}/historial
+
+### Listar con filtros
+GET http://localhost:8080/api/solicitudes?estado=CERRADA&especialidad=cardiologia
+
+### Error 409: asignar una solicitud que no esta en revision
+# @name otra
+POST http://localhost:8080/api/solicitudes
+Content-Type: application/json
+
+{"nombrePaciente":"Juan Lopez","documentoPaciente":"87654321","especialidad":"PEDIATRIA",
+ "descripcion":"Control de crecimiento y vacunas pendientes"}
+
+###
+POST http://localhost:8080/api/solicitudes/{{otra.response.body.id}}/asignacion
+
+### Error 422: descripcion demasiado corta
+POST http://localhost:8080/api/solicitudes
+Content-Type: application/json
+
+{"nombrePaciente":"Juan Lopez","documentoPaciente":"87654321","especialidad":"PEDIATRIA","descripcion":"corto"}
