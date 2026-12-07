@@ -95,7 +95,7 @@ class CasosDeUsoTest {
         void solicitud_inexistente() {
             UUID id = UUID.randomUUID();
             assertThatThrownBy(() -> e.revisar.iniciarRevision(id, null))
-                    .isInstanceOf(RecursoNoEncontradoException.class).hasMessage("Solicitud no encontrada: " + id);
+                    .isInstanceOf(RecursoNoEncontradoException.class).hasMessage("No se encontro solicitud con id " + id);
             assertThatThrownBy(() -> e.revisar.rechazar(id, "x")).isInstanceOf(RecursoNoEncontradoException.class);
         }
 
